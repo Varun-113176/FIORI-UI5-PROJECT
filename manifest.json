@@ -1,0 +1,146 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "com.varun.project1.enterprisestructureandgovernancesystem",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",
+      "toolsId": "8aad15b3-c543-4ad4-aa65-01d95bab4ec6"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.varun.project1.enterprisestructureandgovernancesystem.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.varun.project1.enterprisestructureandgovernancesystem.view",
+        "async": true,
+        "viewPath": "com.varun.project1.enterprisestructureandgovernancesystem.view"
+      },
+      "routes": [
+        {
+          "name": "Main",
+          "pattern": "",
+          "target": "Main"
+        },
+        {
+          "name": "HR",
+          "pattern": "hr",
+          "target": "HR"
+        },
+        {
+          "name": "Admin",
+          "pattern": "admin",
+          "target": "Admin"
+        },
+        {
+          "name": "Employee",
+          "pattern": "employee/{empName}",
+          "target": "Employee"
+        },
+        {
+          "name": "Analytics",
+          "pattern": "analytics/{empName}",
+          "target": "Analytics"
+        }
+      ],
+
+      "targets": {
+        "Main": {
+          "viewName": "Main"
+        },
+        "HR": {
+          "viewName": "HR"
+        },
+        "Admin": {
+          "viewName": "Admin"
+        },
+        "Employee": {
+          "viewName": "Employee"
+        },
+        "Analytics": {
+          "viewName": "Analytics"
+        }
+      }
+
+    },
+
+    "rootView": {
+      "viewName": "com.varun.project1.enterprisestructureandgovernancesystem.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
