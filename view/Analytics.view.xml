@@ -3,56 +3,32 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
-    xmlns:viz="sap.viz.ui5.controls"
-    xmlns:viz.data="sap.viz.ui5.data"
-    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+    xmlns:viz="sap.viz.ui5.controls">
 
-<Page id="_IDGenPage" title="Employee Histogram">
+<Page title="Employee Histogram">
 
     <content>
 
-        <VBox id="_IDGenVBox7" class="sapUiMediumMargin" alignItems="Center">
+        <VBox class="sapUiMediumMargin" alignItems="Center">
 
-            <!-- Header -->
-            <HBox id="_IDGenHBox3" width="100%" justifyContent="SpaceBetween">
-                <Title id="_IDGenTitle3" text="Monthly Attendance Histogram"/>
+            <HBox width="100%" justifyContent="SpaceBetween">
+                <Title text="Monthly Attendance Histogram"/>
 
-                <!-- Quarter Filter -->
-                <Select id="_IDGenSelect" selectedKey="ALL" change="onQuarterChange" width="200px">
+                <Select selectedKey="Q1" change="onQuarterChange" width="200px">
                     <items>
-                        <core:Item id="_IDGenItem" key="ALL" text="Full Year"/>
-                        <core:Item id="_IDGenItem1" key="Q1" text="Jan - Mar"/>
-                        <core:Item id="_IDGenItem2" key="Q2" text="Apr - Jun"/>
-                        <core:Item id="_IDGenItem3" key="Q3" text="Jul - Sep"/>
-                        <core:Item id="_IDGenItem4" key="Q4" text="Oct - Dec"/>
+                        <core:Item key="Q1" text="Jan - Mar"/>
+                        <core:Item key="Q2" text="Apr - Jun"/>
+                        <core:Item key="Q3" text="Jul - Sep"/>
+                        <core:Item key="Q4" text="Oct - Dec"/>
                     </items>
                 </Select>
             </HBox>
 
-            <!-- Chart -->
             <viz:VizFrame
                 id="histogramChart"
                 vizType="column"
                 width="80%"
-                height="450px">
-
-                <viz:dataset>
-                    <viz.data:FlattenedDataset id="_IDGenFlattenedDataset" data="{/chartData}">
-                        <viz.data:dimensions>
-                            <viz.data:DimensionDefinition id="_IDGenDimensionDefinition" name="Month" value="{month}"/>
-                        </viz.data:dimensions>
-                        <viz.data:measures>
-                            <viz.data:MeasureDefinition id="_IDGenMeasureDefinition" name="Attendance" value="{total}"/>
-                        </viz.data:measures>
-                    </viz.data:FlattenedDataset>
-                </viz:dataset>
-
-                <viz:feeds>
-                    <viz.feeds:FeedItem id="_IDGenFeedItem" uid="valueAxis" type="Measure" values="Attendance"/>
-                    <viz.feeds:FeedItem id="_IDGenFeedItem1" uid="categoryAxis" type="Dimension" values="Month"/>
-                </viz:feeds>
-
-            </viz:VizFrame>
+                height="450px"/>
 
         </VBox>
 

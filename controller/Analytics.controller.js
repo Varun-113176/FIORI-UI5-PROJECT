@@ -1,149 +1,109 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
-    "sap/m/MessageBox"
-], function (Controller, JSONModel, MessageBox) {
+    "sap/viz/ui5/data/FlattenedDataset",
+    "sap/viz/ui5/controls/common/feeds/FeedItem"
+], function (Controller, JSONModel, FlattenedDataset, FeedItem) {
     "use strict";
 
     return Controller.extend("com.varun.project1.enterprisestructureandgovernancesystem.controller.Analytics", {
 
         onInit: function () {
 
-            this.empName = "Nancy Davolio";
+            var data = [
+                { month: "Jan", total: 22 },
+                { month: "Feb", total: 20 },
+                { month: "Mar", total: 24 },
+                { month: "Apr", total: 23 },
+                { month: "May", total: 21 },
+                { month: "Jun", total: 25 },
+                { month: "Jul", total: 22 },
+                { month: "Aug", total: 24 },
+                { month: "Sep", total: 23 },
+                { month: "Oct", total: 26 },
+                { month: "Nov", total: 21 },
+                { month: "Dec", total: 20 }
+            ];
 
-            // Generate full year data
-            this.attendanceData = this._generateAttendance2026();
+            var oModel = new JSONModel({
+                chartData: data
+            });
 
-            var oModel = new JSONModel();
             this.getView().setModel(oModel);
+        },
 
-            // Set full year chart
-            oModel.setProperty("/chartData", this._getYearData());
+        onAfterRendering: function () {
 
             var oViz = this.getView().byId("histogramChart");
 
-            if (oViz) {
-                oViz.setVizProperties({
-                    title: {
-                        text: "Monthly Attendance (2026)"
-                    },
-                    plotArea: {
-                        dataLabel: { visible: true }
-                    },
-                    categoryAxis: {
-                        title: { visible: true, text: "Month" }
-                    },
-                    valueAxis: {
-                        title: { visible: true, text: "Attendance Days" }
-                    }
-                });
+            if (!oViz) return;
 
-                oViz.attachSelectData(this.onBarSelect, this);
-            }
-        },
+            oViz.destroyDataset();
+            oViz.removeAllFeeds();
 
-        // 🔥 Generate realistic attendance
-        _generateAttendance2026: function () {
-
-            var data = [];
-            var start = new Date("2026-01-01");
-            var end = new Date("2026-12-31");
-
-            while (start <= end) {
-
-                var day = start.getDay();
-
-                // Skip weekends
-                if (day !== 0 && day !== 6) {
-
-                    var rand = Math.random();
-                    var status = rand < 0.7 ? "Present"
-                        : rand < 0.9 ? "HalfDay"
-                        : "Absent";
-
-                    data.push({
-                        date: start.toISOString().split("T")[0],
-                        status: status,
-                        employee: this.empName
-                    });
+            var oDataset = new FlattenedDataset({
+                dimensions: [{
+                    name: "Month",
+                    value: "{month}"
+                }],
+                measures: [{
+                    name: "Attendance",
+                    value: "{total}"
+                }],
+                data: {
+                    path: "/chartData"
                 }
-
-                start.setDate(start.getDate() + 1);
-            }
-
-            return data;
-        },
-
-        // 🔥 Convert to 12-month chart data
-        _getYearData: function () {
-
-            var result = [];
-
-            var monthNames = ["Jan","Feb","Mar","Apr","May","Jun",
-                              "Jul","Aug","Sep","Oct","Nov","Dec"];
-
-            for (var m = 1; m <= 12; m++) {
-
-                var monthStr = m.toString().padStart(2, "0");
-                var count = 0;
-
-                this.attendanceData.forEach(function (item) {
-                    if (item.date.substring(5, 7) === monthStr) {
-                        count++;
-                    }
-                });
-
-                result.push({
-                    month: monthNames[m - 1],
-                    total: count,
-                    monthNum: monthStr
-                });
-            }
-
-            return result;
-        },
-
-        // 🔥 Click bar → show details
-        onBarSelect: function (oEvent) {
-
-            var data = oEvent.getParameter("data")[0].data;
-            var month = data.monthNum;
-
-            var days = this.attendanceData.filter(function (item) {
-                return item.date.substring(5, 7) === month;
             });
 
-            var text = days.map(function (d) {
-                return d.date + " - " + d.status;
-            }).join("\n");
+            oViz.setDataset(oDataset);
+            oViz.setModel(this.getView().getModel());
 
-            MessageBox.information(text, {
-                title: "Month " + month + " Attendance"
+            oViz.addFeed(new FeedItem({
+                uid: "valueAxis",
+                type: "Measure",
+                values: ["Attendance"]
+            }));
+
+            oViz.addFeed(new FeedItem({
+                uid: "categoryAxis",
+                type: "Dimension",
+                values: ["Month"]
+            }));
+
+            oViz.setVizProperties({
+                title: { text: "Monthly Attendance" },
+                plotArea: { dataLabel: { visible: true } }
             });
+
+            oViz.invalidate();
         },
 
-        // 🔥 REAL working filter
         onQuarterChange: function (oEvent) {
 
             var key = oEvent.getSource().getSelectedKey();
 
-            var fullData = this._getYearData();
+            var fullData = [
+                { month: "Jan", total: 22 },
+                { month: "Feb", total: 20 },
+                { month: "Mar", total: 24 },
+                { month: "Apr", total: 23 },
+                { month: "May", total: 21 },
+                { month: "Jun", total: 25 },
+                { month: "Jul", total: 22 },
+                { month: "Aug", total: 24 },
+                { month: "Sep", total: 23 },
+                { month: "Oct", total: 26 },
+                { month: "Nov", total: 21 },
+                { month: "Dec", total: 20 }
+            ];
 
-            if (key === "ALL") {
-                this.getView().getModel().setProperty("/chartData", fullData);
-                return;
-            }
+            var filtered;
 
-            var rangeMap = {
-                Q1: ["01","02","03"],
-                Q2: ["04","05","06"],
-                Q3: ["07","08","09"],
-                Q4: ["10","11","12"]
-            };
-
-            var filtered = fullData.filter(function (item) {
-                return rangeMap[key].includes(item.monthNum);
-            });
+            if (key === "Q1") filtered = fullData.slice(0, 3);
+            else if (key === "Q2") filtered = fullData.slice(3, 6);
+            else if (key === "Q3") filtered = fullData.slice(6, 9);
+            else if (key === "Q4") filtered = fullData.slice(9, 12);
+            else filtered = fullData;
 
             this.getView().getModel().setProperty("/chartData", filtered);
         }
