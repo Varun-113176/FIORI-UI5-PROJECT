@@ -1,25 +1,20 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
     "com/varun/project1/enterprisestructureandgovernancesystem/model/models"
-], (UIComponent, models) => {
+], function (UIComponent, models) {
     "use strict";
 
     return UIComponent.extend("com.varun.project1.enterprisestructureandgovernancesystem.Component", {
+
         metadata: {
-            manifest: "json",
-            interfaces: [
-                "sap.ui.core.IAsyncContentCreation"
-            ]
+            manifest: "json"
         },
 
-        init() {
-            // call the base component's init function
+        init: function () {
             UIComponent.prototype.init.apply(this, arguments);
 
-            // set the device model
             this.setModel(models.createDeviceModel(), "device");
 
-            // enable routing
             this.getRouter().initialize();
         }
     });

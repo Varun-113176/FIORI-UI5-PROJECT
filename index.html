@@ -3,13 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>App TitlEnterprise Structure and Governance System</title>
-    <style>
-        html, body, body > div, #container, #container-uiarea {
-            height: 100%;
-        }
-    </style>
+    <title>Enterprise Structure and Governance System</title>
+
     <script
         id="sap-ui-bootstrap"
         src="resources/sap-ui-core.js"
@@ -20,16 +15,15 @@
         data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
         data-sap-ui-compat-version="edge"
         data-sap-ui-async="true"
-        data-sap-ui-frame-options="trusted"
+        data-sap-ui-preload="false"
     ></script>
 </head>
-<body class="sapUiBody sapUiSizeCompact" id="content">
+
+<body class="sapUiBody sapUiSizeCompact">
     <div
         data-sap-ui-component
         data-name="com.varun.project1.enterprisestructureandgovernancesystem"
-        data-id="container"
-        data-settings='{"id" : "com.varun.project1.enterprisestructureandgovernancesystem"}'
-        data-handle-validation="true"
-    ></div>
+        data-id="container">
+    </div>
 </body>
 </html>
