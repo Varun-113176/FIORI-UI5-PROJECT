@@ -12,6 +12,7 @@
     <content>
         <VBox id="_IDGenVBox6" class="sapUiMediumMargin" alignItems="Center">
 
+            <!-- Header -->
             <HBox id="_IDGenHBox3" width="100%" justifyContent="SpaceBetween">
                 <Title id="_IDGenTitle3" text="Monthly Attendance Histogram"/>
 
@@ -26,6 +27,7 @@
                 </Select>
             </HBox>
 
+            <!-- Chart -->
             <viz:VizFrame
                 id="histogramChart"
                 vizType="column"

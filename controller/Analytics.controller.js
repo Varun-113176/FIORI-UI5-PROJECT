@@ -11,11 +11,13 @@ sap.ui.define([
 
             this.empName = "Nancy Davolio";
 
+            // Generate full year data
             this.attendanceData = this._generateAttendance2026();
 
             var oModel = new JSONModel();
             this.getView().setModel(oModel);
 
+            // Set full year chart
             oModel.setProperty("/chartData", this._getYearData());
 
             var oViz = this.getView().byId("histogramChart");
@@ -30,6 +32,7 @@ sap.ui.define([
             oViz.attachSelectData(this.onBarSelect, this);
         },
 
+        // 🔥 Generate realistic attendance
         _generateAttendance2026: function () {
 
             var data = [];
@@ -40,6 +43,7 @@ sap.ui.define([
 
                 var day = start.getDay();
 
+                // Skip weekends
                 if (day !== 0 && day !== 6) {
 
                     var rand = Math.random();
@@ -65,6 +69,9 @@ sap.ui.define([
             var months = ["Jan","Feb","Mar","Apr","May","Jun",
                           "Jul","Aug","Sep","Oct","Nov","Dec"];
 
+            var monthNames = ["Jan","Feb","Mar","Apr","May","Jun",
+                              "Jul","Aug","Sep","Oct","Nov","Dec"];
+
             for (var m = 1; m <= 12; m++) {
 
                 var monthStr = m.toString().padStart(2, "0");
@@ -86,6 +93,7 @@ sap.ui.define([
             return result;
         },
 
+        // 🔥 Click bar → show details
         onBarSelect: function (oEvent) {
 
             var data = oEvent.getParameter("data")[0].data;
