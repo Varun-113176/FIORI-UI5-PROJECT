@@ -7,33 +7,37 @@
     xmlns:viz.data="sap.viz.ui5.data"
     xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
 
-<Page id="_IDGenPage3" title="Employee Histogram">
+<Page id="_IDGenPage" title="Employee Histogram">
 
     <content>
 
-        <VBox id="_IDGenVBox6" class="sapUiMediumMargin" alignItems="Center">
+        <VBox id="_IDGenVBox7" class="sapUiMediumMargin" alignItems="Center">
 
+            <!-- Header -->
             <HBox id="_IDGenHBox3" width="100%" justifyContent="SpaceBetween">
                 <Title id="_IDGenTitle3" text="Monthly Attendance Histogram"/>
 
-                <Select id="_IDGenSelect" selectedKey="Q1" change="onQuarterChange" width="200px">
+                <!-- Quarter Filter -->
+                <Select id="_IDGenSelect" selectedKey="ALL" change="onQuarterChange" width="200px">
                     <items>
-                        <core:Item id="_IDGenItem" key="Q1" text="Jan - Mar"/>
-                        <core:Item id="_IDGenItem1" key="Q2" text="Apr - Jun"/>
-                        <core:Item id="_IDGenItem2" key="Q3" text="Jul - Sep"/>
-                        <core:Item id="_IDGenItem3" key="Q4" text="Oct - Dec"/>
+                        <core:Item id="_IDGenItem" key="ALL" text="Full Year"/>
+                        <core:Item id="_IDGenItem1" key="Q1" text="Jan - Mar"/>
+                        <core:Item id="_IDGenItem2" key="Q2" text="Apr - Jun"/>
+                        <core:Item id="_IDGenItem3" key="Q3" text="Jul - Sep"/>
+                        <core:Item id="_IDGenItem4" key="Q4" text="Oct - Dec"/>
                     </items>
                 </Select>
             </HBox>
 
+            <!-- Chart -->
             <viz:VizFrame
                 id="histogramChart"
                 vizType="column"
-                width="70%"
-                height="400px">
+                width="80%"
+                height="450px">
 
                 <viz:dataset>
-                    <viz.data:FlattenedDataset id="_IDGenFlattenedDataset" data="{path:'/chartData'}">
+                    <viz.data:FlattenedDataset id="_IDGenFlattenedDataset" data="{/chartData}">
                         <viz.data:dimensions>
                             <viz.data:DimensionDefinition id="_IDGenDimensionDefinition" name="Month" value="{month}"/>
                         </viz.data:dimensions>
